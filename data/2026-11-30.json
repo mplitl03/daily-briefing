@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "updated_at": "2026-11-30 07:00",
+  "updated_at": "2026-11-30 07:05",
   "morning": {
     "weather": {
       "areas": [
@@ -123,7 +123,11 @@
     "buffer": "08:40 목표 대비 약 14분 여유",
     "source": "카카오맵 · 카카오내비"
   },
-  "highway": null,
+  "highway": {
+    "updated_at": "2026-11-30 07:05",
+    "image_path": "data/images/highway-2026-11-30-0705.png",
+    "summary": "07:05 카카오맵 기준 호매실→고척동 약 1시간 12분. 동안산·당수IC, 남광명TG, 금하지하차도~금천IC~서부간선로 정체(빨강) · 소하IC·고척교 인근 서행(노랑) · 금곡~남군포·동시흥JC 구간 원활(초록)"
+  },
   "markets": {
     "morning_0700": {
       "updated_at": "07:00",
