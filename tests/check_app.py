@@ -104,16 +104,29 @@ def temp_data(files: dict[str, str]) -> Path:
 # ---------------------------------------------------------------------------
 # 1) 첫 로드
 # ---------------------------------------------------------------------------
+def latest_day() -> str:
+    return max(p.stem for p in DATA.glob("*.json"))
+
+
 def test_initial_load() -> None:
     at = run_app()
     no_exception(at)
-    assert [s.value for s in at.selectbox] == ["2026-11-29"], \
+    assert [s.value for s in at.selectbox] == [latest_day()], \
         f"기본 선택 날짜 {[s.value for s in at.selectbox]}"
     assert [t.label for t in at.tabs] == ["🌤️ 아침", "🚗 출근길·지도", "📈 지수·금리"], \
         [t.label for t in at.tabs]
+    # 최신 날짜는 무엇이든 아침 브리핑 네 묶음이 떠 있어야 한다
     text = body(at)
-    for token in ("Daily Briefing · 윤정호님", "최신", "2026년 11월 29일 일요일",
-                  "최종 업데이트 2026-11-29 06:35", "2일치 보관",
+    for token in ("Daily Briefing · 윤정호님", "최신", "생활권 날씨",
+                  "조간 주요 뉴스", "화학 · 소재 소식", "오늘 챙길 것"):
+        assert token in text, f"최신 날짜 화면에 '{token}' 없음"
+
+    # 일요일 표본(11-29)의 상세는 그 날짜를 직접 골라 확인한다
+    at = run_app(day="2026-11-29")
+    no_exception(at)
+    text = body(at)
+    for token in ("2026년 11월 29일 일요일",
+                  "최종 업데이트 2026-11-29 06:35", f"{len(list(DATA.glob('*.json')))}일치 보관",
                   "생활권 날씨", "울진", "수원 호매실", "3℃", "-2℃",
                   "조간 주요 뉴스", "화학 · 소재 소식", "오늘 챙길 것",
                   "동산약국", "울진군의료원"):
@@ -296,7 +309,7 @@ def test_rendered_html_has_no_code_block() -> None:
 # 4) 요약 줄·샘플 데이터
 # ---------------------------------------------------------------------------
 def test_summary_strip() -> None:
-    at = run_app()
+    at = run_app(day="2026-11-29")
     text = body(at)
     assert "울진 3℃ · 수원 호매실 -2℃" in text, "11-29 요약 기온이 없습니다"
     assert text.count('class="db-mini"') == 1, "일요일 요약 줄은 날씨 한 칸이어야 합니다"
@@ -350,9 +363,11 @@ def test_sample_files() -> None:
 
 def test_dates_listed() -> None:
     days = sorted(p.stem for p in DATA.glob("*.json"))
-    assert days == ["2026-11-27", "2026-11-29"], days
+    for sample in ("2026-11-27", "2026-11-29"):
+        assert sample in days, f"표본 날짜 {sample} 가 없습니다: {days}"
     for day in days:
         date.fromisoformat(day)
+    assert days == sorted(days), days
 
 
 def test_clean_markup_by_line() -> None:
