@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-29",
+  "updated_at": "2026-11-29 06:35",
+  "morning": {
+    "weather": {
+      "areas": [
+        {
+          "name": "울진",
+          "now": "3℃",
+          "feels": "-3℃",
+          "day": "낮 10℃",
+          "condition": "맑음",
+          "air": "좋음"
+        },
+        {
+          "name": "수원 호매실",
+          "now": "-2℃",
+          "feels": "-6℃",
+          "day": "낮 7℃",
+          "condition": "맑음",
+          "air": "좋음~보통"
+        }
+      ],
+      "note": "아침 영하권이라 그늘진 교량·터널 출입구 살얼음만 조심하세요. 울진의 새벽 강풍은 오전에 잦아들고, 안동·충주 경유 귀경길은 비·눈 없이 맑습니다."
+    },
+    "news": [
+      {
+        "tag": "정책",
+        "title": "여당, '2037년 정년 65세' 연내 입법 추진",
+        "summary": "노사 소위 결렬 뒤 여당 단독 발의 방침. 2029년 61세를 시작으로 2년마다 1세씩 올리고 의무 재고용을 병행한다. 경총은 연 30.2조 원 인건비 추가 부담을 추산했다.",
+        "source": "연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261128041600530"
+      },
+      {
+        "tag": "통상",
+        "title": "미국 301조 대미 관세 15% 유지 · 25% 인상 여지",
+        "summary": "약속 이행이 미흡하면 25%로 올리겠다는 단서가 붙어 12월 14~15일 마이애미 G20이 분수령이다. 김정관 산업장관이 방미 협의에 나선다.",
+        "source": "연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261127170900003"
+      },
+      {
+        "tag": "금융",
+        "title": "美 유나이티드 피델리티 은행 파산",
+        "summary": "자산 59억 달러 규모로 2024년 4월 이후 최대 은행 파산. 예금보험기금 손실률이 31%(18.3억 달러)에 이르는 이례적 수치이고, 올해 미국 은행 파산은 7곳이 됐다.",
+        "source": "연합인포맥스",
+        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447061"
+      },
+      {
+        "tag": "에너지",
+        "title": "유럽 천연가스 TTF 100유로 돌파",
+        "summary": "100.45유로/MWh로 2022년 이후 최고. 중동 불안과 노르웨이 공급 차질, EU 저장률 74.3% 하락이 겹친 영향이다.",
+        "source": "AFP",
+        "url": "https://sinobridgetimes.com/art_1029_world-europe-gas-price-above-100-euro.html"
+      },
+      {
+        "tag": "증시",
+        "title": "증안펀드 약정 금융사, 오늘 오후 여의도 회동",
+        "summary": "기존 약정액의 납입 여력을 점검하고 30일 금융위·5대 지주 긴급 점검회의로 이어진다. 가동되면 18년 만이다.",
+        "source": "연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261128037400002"
+      },
+      {
+        "tag": "정치",
+        "title": "민주당, 조희대 대법원장 탄핵소추안 이번 주 발의 검토",
+        "summary": "12월 3일 전후 발의를 검토한다. 국민의힘은 장외집회·사과 여부를 두고 계엄 2년을 앞두고 내분이다.",
+        "source": "뉴시스",
+        "url": "https://www.newsis.com/view/NISX20261128_0003887297"
+      }
+    ],
+    "chemical": [
+      {
+        "cat": "CA · PVC",
+        "title": "중국 PVC 가동률 3년 최고 · 재고 5주 연속 증가",
+        "summary": "가동률 80.53%, 사회재고 48.7만t(전년 +14.7%)인데도 감산이 없다. 가성소다 수익이 좋아 '알칼리로 염소 보충'하는 CA 종합 마진 구조가 버티는 배경으로 분석됐다. 대련 V2701은 주간 +6.49%(5,049위안) 반등.",
+        "source": "tdd-global · 生意社",
+        "url": "https://ko.tdd-global.com/article-hot-news/spot-transactions-decreased-and-it-is-expected-that-it-will-take-time-for-pvc-market-prices-to-stop-falling-and-rebound.html"
+      },
+      {
+        "cat": "석화 정책",
+        "title": "국내 석화 담합 사건 연내 추가 처분 가능성",
+        "summary": "10월 6개사 기소(16.4조 원, PVC·가성소다·염산 등)에 이어 추가 수사로 전체 규모가 20조 원을 넘을 전망이다. 다음 공판준비기일은 12월 10일.",
+        "source": "더팩트",
+        "url": "https://news.tf.co.kr/read/life/2394517.htm"
+      },
+      {
+        "cat": "반도체 소재",
+        "title": "반도체 하프늄 전구체 특허 이달 말 만료",
+        "summary": "트리케미칼·솔브레인 공동 특허 만료로 삼성·하이닉스 공급망 다변화가 진행 중이다. 원료 사염화하프늄은 엘케이켐이 내년 하반기 국산화를 목표로 한다.",
+        "source": "쿠키뉴스",
+        "url": "https://www.kukinews.com/article/view/kuk202611260230"
+      },
+      {
+        "cat": "반도체 소재",
+        "title": "OCI 반도체 소재 비중 16% → 21% 확대 전망",
+        "summary": "2026년 16%에서 2028년 21%로 늘고, 동우화인켐향 과산화수소 공급도 증액된다(BNK투자증권).",
+        "source": "뉴스fc",
+        "url": "https://www.newsfc.co.kr/news/articleView.html?idxno=82759"
+      }
+    ],
+    "memo": "울진에서 약이 필요하면 동산약국(읍내8길 14 · 054-783-2273)이 08:20~23:00 영업하고, 외래 진료가 없는 일요일에는 울진군의료원 응급실(054-785-7119)이 24시간 열려 있어요. 호매실로 올라온 뒤 오후 2시 전이면 호매실원정형외과(09:00~14:00), 늦으면 365열린메디칼의원(22:00까지)입니다."
+  },
+  "commute": null,
+  "highway": null,
+  "markets": null
+}
