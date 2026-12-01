@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "updated_at": "2026-12-02 07:00",
+  "updated_at": "2026-12-02 07:03",
   "morning": {
     "weather": {
       "areas": [
@@ -129,6 +129,11 @@
     "toll": "통행료 약 2,300원",
     "buffer": "08:40 기준 18분 여유",
     "source": "카카오맵 · 카카오내비"
+  },
+  "highway": {
+    "updated_at": "07:03",
+    "image_path": "data/images/highway-2026-12-02-0703.png",
+    "summary": "수원광명고속도로 본선 대부분 원활(초록) · 동안산·당수IC 서행(노랑) · 금하지하차도·금천IC 정체(빨강) · 서부간선도로 진입 서행(노랑) 후 고척동 구간 원활"
   },
   "markets": {
     "morning_0700": {
