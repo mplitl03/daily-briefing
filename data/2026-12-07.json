@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "updated_at": "2026-12-07 07:00",
+  "updated_at": "2026-12-07 07:07",
   "morning": {
     "weather": {
       "areas": [
@@ -114,7 +114,11 @@
     "memo": "PKC·솔비톨 새 공시·보도 없음(12/6~12/7)."
   },
   "commute": null,
-  "highway": null,
+  "highway": {
+    "updated_at": "2026-12-07 07:07",
+    "image_path": "data/images/highway-2026-12-07-0707.png",
+    "summary": "카카오내비 기준 1시간 7분 · 33.7km. 호매실~동시흥JC(수원광명고속도로) 원활, 남광명TG~소하IC 정체·서행, 금하·금천IC~서부간선로 1.3km 정체, 경인로 서행, 고척교 이후 원활."
+  },
   "markets": {
     "morning_0700": {
       "updated_at": "07:00",
