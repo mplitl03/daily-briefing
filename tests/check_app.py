@@ -17,6 +17,7 @@
  11) 짧은 시간에 날짜를 다시 골라도 선택이 유지된다
  12) 증시 슬롯의 indices 항목이 문자열이어도 그려진다
  13) data/ 폴더에 날짜 파일만 목록에 오른다(파일명=날짜)
+ 14) 상단 바로가기 3종(분석앱·저녁선물·주간리포트)이 새 탭 링크로 그려진다
 """
 
 from __future__ import annotations
@@ -383,6 +384,38 @@ def test_clean_markup_by_line() -> None:
                 raise AssertionError(f"태그 줄이 공백으로 시작합니다: {line[:70]}")
 
 
+def test_shortcuts_bar() -> None:
+    """헤더 바로 아래 바로가기 3종 — 링크·라벨·새 탭 속성."""
+    expected = (
+        ("종목·지수 분석", "https://mplitl03-stock-card-app-app-9xgj9l.streamlit.app"),
+        ("저녁 선물 예측", "https://claude.ai/artifact/EgnUmsSwjDZ7pNH1xMrBHu"),
+        ("주간 리포트", "https://claude.ai/artifact/F8XGY9cHcpd8N3QXvQeJ8q"),
+    )
+    for at in (run_app(), run_app(day="2026-11-27")):
+        no_exception(at)
+        text = body(at)
+        jump = [str(m.value) for m in at.markdown if 'class="db-jump"' in str(m.value)]
+        assert len(jump) == 1, "바로가기 블록이 하나가 아닙니다"
+        bar = jump[0]
+        assert bar.count('class="db-jump-a"') == 3, "바로가기 알약이 3개가 아닙니다"
+        assert bar.count('target="_blank" rel="noopener noreferrer"') == 3
+        for label, url in expected:
+            assert f'href="{url}"' in bar, f"{url} 링크가 없습니다"
+            assert label in bar, f"'{label}' 라벨이 없습니다"
+        assert "\n" not in bar, "바로가기 HTML이 여러 줄로 쪼개졌습니다"
+        # 헤더 다음, 날짜 선택기 앞에 온다
+        assert text.index('class="db-hero"') < text.index('class="db-jump"')
+
+    # 데이터가 없어도 바로가기는 뜬다
+    root = temp_data({})
+    try:
+        at = run_app(root)
+        no_exception(at)
+        assert body(at).count('class="db-jump-a"') == 3, "데이터 없는 화면에 바로가기가 없습니다"
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main() -> int:
     print("daily-briefing-app 점검 시작")
     check("첫 로드(최신 날짜·아침 브리핑·대기 표시)", test_initial_load)
@@ -398,6 +431,7 @@ def main() -> int:
     check("요약 줄", test_summary_strip)
     check("샘플 JSON 스키마", test_sample_files)
     check("데이터 폴더 날짜 목록", test_dates_listed)
+    check("상단 바로가기 3종", test_shortcuts_bar)
     print()
     if failures:
         print(f"실패 {len(failures)}건")

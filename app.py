@@ -43,6 +43,12 @@ SLOTS = (
     ("night_2100", "21:00", "이브닝"),
 )
 MINUS = ("-", "−", "–", "—")
+# 헤더 바로 아래 바로가기 3종. 이 저장소는 Public이므로 라벨에 개인 정보를 넣지 않는다.
+SHORTCUTS = (
+    ("📊", "종목·지수 분석", "https://mplitl03-stock-card-app-app-9xgj9l.streamlit.app"),
+    ("🌙", "저녁 선물 예측", "https://claude.ai/artifact/EgnUmsSwjDZ7pNH1xMrBHu"),
+    ("📑", "주간 리포트", "https://claude.ai/artifact/F8XGY9cHcpd8N3QXvQeJ8q"),
+)
 
 CSS = """
 :root {
@@ -81,6 +87,17 @@ CSS = """
   border: 1px solid var(--db-line); background: rgba(255, 255, 255, .04); color: #cfd9e6;
 }
 .db-pill.gold { background: var(--db-gold); border-color: var(--db-gold); color: #171b21; font-weight: 700; }
+.db-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+.db-jump-a {
+  flex: 1 1 auto; max-width: 246px; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  font-size: 11.8px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+  padding: 7px 11px; border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--db-line); background: rgba(255, 255, 255, .05); color: #dbe5f2;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.db-jump-a:hover { background: rgba(231, 188, 85, .12); border-color: rgba(231, 188, 85, .45); color: #f6e9c8; }
+.db-jump-a .ic { font-size: 12.5px; line-height: 1; }
 .db-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(208px, 1fr)); gap: 9px; margin: 12px 0 2px; }
 .db-mini { border: 1px solid var(--db-line); border-radius: 16px; padding: 10px 13px; background: var(--db-card); }
 .db-mini .k { font-size: 10.5px; letter-spacing: .05em; color: var(--db-dim); }
@@ -182,6 +199,7 @@ CSS = """
   .block-container { padding-left: .7rem; padding-right: .7rem; }
   .db-title { font-size: 21px; }
   .db-hero { padding: 16px 14px 13px; }
+  .db-jump-a { padding: 6px 9px; font-size: 11px; }
 }
 .stTabs [aria-selected="true"] { background: rgba(231, 188, 85, .14) !important; color: #f6e9c8 !important; font-weight: 700; }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
@@ -339,6 +357,16 @@ def hero_html(day: str, updated_at: str, is_latest: bool, total: int) -> str:
         '<div class="db-pills">' + "".join(pills) + '</div>'
         '</div>'
     )
+
+
+def shortcuts_html() -> str:
+    """헤더 바로 아래 바로가기 알약 한 줄 — 각 앱을 새 탭으로 연다."""
+    links = "".join(
+        f'<a class="db-jump-a" href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
+        f'<span class="ic">{mark}</span>{esc(label)}</a>'
+        for mark, label, url in SHORTCUTS
+    )
+    return f'<div class="db-jump">{links}</div>'
 
 
 def section_head(mark: str, title: str, hint: str = "") -> str:
@@ -729,6 +757,7 @@ def main() -> None:
     days = list_days(root)
     if not days:
         md(hero_html(date.today().isoformat(), "", True, 0))
+        md(shortcuts_html())
         md(empty_html("브리핑 데이터가 아직 없습니다", f"{root}/YYYY-MM-DD.json 파일을 넣으면 바로 표시됩니다"))
         return
 
@@ -748,6 +777,7 @@ def main() -> None:
     data, error = load_day(root, guess)
     updated_at = _s(data.get("updated_at"))
     md(hero_html(guess, updated_at, guess == days[0], len(days)))
+    md(shortcuts_html())
 
     st.selectbox(
         "날짜",
